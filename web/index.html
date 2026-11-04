@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101922"><title>NERO · Teleop</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+  <main id="app">
+    <header>
+      <div class="brand"><span class="brand-icon">N</span><div><h1>NERO <span>/ teleop lab</span></h1><p>AgileX · 7 degrees of freedom</p></div></div>
+      <div class="header-actions"><span class="badge" id="mode-badge"><i></i> CONNECTING</span><button id="enter-xr" class="primary" disabled>Checking passthrough…</button></div>
+    </header>
+    <div class="workspace">
+      <section class="viewport" aria-label="Interactive NERO arm preview">
+        <div id="canvas-host"></div>
+        <div class="scene-label"><span class="eyebrow">LIVE PREVIEW</span><h2>Tabletop workspace</h2><p>1:1 scale · forward-facing mount</p></div>
+        <div id="loading">Loading official NERO model…</div>
+        <div class="view-tools"><button id="translate" class="selected">Move target</button><button id="rotate">Rotate target</button><button id="view-reset">Reset view</button></div>
+        <div class="scene-footer"><span><i class="dot"></i><span id="control-status">Desktop preview</span></span><span id="fps">— fps</span></div>
+      </section>
+      <aside>
+        <section><div class="section-title"><h2>Control station</h2><span class="micro">01</span></div>
+          <p id="xr-status" class="hint">Checking WebXR support…</p>
+          <button id="arm-real" class="full danger" hidden disabled>Real arm: receive-only</button>
+          <button id="clear-estop" class="full danger" hidden disabled>Clear E-stop</button>
+          <div id="reset-warning" hidden>
+            <p class="hint">Reset removes holding torque and the arm can drop. Physically support the arm and clear its movement area.</p>
+            <button id="reset-confirm" class="full danger">Arm supported + area clear · clear E-stop</button>
+            <button id="reset-cancel" class="full">Cancel</button>
+          </div>
+          <p id="hardware-status" class="hint" hidden></p>
+          <div class="actions"><button id="home">Zero pose</button><button id="freeze" class="danger">Freeze / Space</button></div>
+          <p id="desktop-help" class="hint">Drag the target axes to move the tool. Orbit with the mouse; scroll to zoom.</p>
+          <div id="desktop-keys" class="key-grid"><span>W / S</span><p>Forward / back</p><span>A / D</span><p>Left / right</p><span>R / F</span><p>Up / down</p><span>Shift</span><p>Precision motion</p></div>
+        </section>
+        <section><div class="section-title"><h2>Table & mount</h2><span class="micro">02</span></div>
+          <label>Table height <output id="height-value">0.75 m</output><input id="table-height" type="range" min="0.40" max="1.20" step="0.01" value="0.75"></label>
+          <label>Forward heading <output id="yaw-value">180°</output><input id="mount-yaw" type="range" min="-180" max="180" step="1" value="180"></label>
+          <p class="hint">Optional display placement: press left X and use the left stick to adjust height and heading. Start works with the default display position.</p>
+        </section>
+        <section><div class="section-title"><h2>Quest controls</h2><span class="micro">03</span></div>
+          <div class="key-grid"><span>R side grip</span><p>Hold and move your hand · release to hold</p><span>R trigger</span><p>Click headset menu buttons</p><span>R A</span><p>Hold for ¼-speed precision</p><span>R B</span><p>Freeze · release grip to resume</p><span>L X</span><p>Adjust display position (optional)</p><span>L stick click</span><p>Bring the display back in front of you</p></div>
+          <p class="hint">Enter passthrough, point at Start teleop, and click the right trigger. Start uses the current measured pose. Release and hold the right side grip to move the real arm.</p>
+        </section>
+        <section><div class="section-title"><h2>Tool telemetry</h2><span class="micro">BASE FRAME</span></div>
+          <div class="telemetry"><div><span>X · forward</span><strong id="tool-x">—</strong></div><div><span>Y · left</span><strong id="tool-y">—</strong></div><div><span>Z · up</span><strong id="tool-z">—</strong></div></div>
+          <label>Gripper closure <output id="grip-value">0%</output><input id="gripper" type="range" min="0" max="1" step="0.01" value="0"></label>
+          <div class="error-row"><span>Target error</span><span id="ik-error">—</span></div>
+          <div id="joints"></div><button id="export" class="full">Export simulated pose</button>
+        </section>
+      </aside>
+    </div>
+    <footer><span id="mode-footer">Connecting to arm…</span><span>Official NERO geometry · Local rendering · <a href="/guide" target="_blank" rel="noopener">Setup guide ↗</a></span></footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

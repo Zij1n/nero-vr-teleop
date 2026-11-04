@@ -1,0 +1,66 @@
+{
+  "can_interface": "can0",
+  "usb_adapter_serial": "002100404648570A20303731",
+  "firmware": "1.22",
+  "sdk_driver": "v121",
+  "speed_percent": 100,
+  "teleop_motion": {
+    "max_velocity_rad_s": null,
+    "max_acceleration_rad_s2": null,
+    "max_jerk_rad_s3": null
+  },
+  "queried_joint_limits": [
+    {
+      "joint": 1,
+      "lower": -2.705260340591211,
+      "upper": 2.705260340591211,
+      "velocity": 3.14
+    },
+    {
+      "joint": 2,
+      "lower": -1.7453292519943295,
+      "upper": 1.7453292519943295,
+      "velocity": 3.14
+    },
+    {
+      "joint": 3,
+      "lower": -2.7576202181510405,
+      "upper": 2.7576202181510405,
+      "velocity": 3.14
+    },
+    {
+      "joint": 4,
+      "lower": -1.0122909661567112,
+      "upper": 2.1467549799530254,
+      "velocity": 3.14
+    },
+    {
+      "joint": 5,
+      "lower": -2.7576202181510405,
+      "upper": 2.7576202181510405,
+      "velocity": 3.92
+    },
+    {
+      "joint": 6,
+      "lower": -0.7330382858376184,
+      "upper": 0.8726646259971648,
+      "velocity": 3.92
+    },
+    {
+      "joint": 7,
+      "lower": -1.5707963267948966,
+      "upper": 1.5707963267948966,
+      "velocity": 3.92
+    }
+  ],
+  "sdk_revision": "d90e234ba8e408cfa964b38aa9120b3131fc9f85",
+  "home_on_start": false,
+  "max_recovery_excess_rad": 0.2,
+  "gripper": {
+    "enabled": true,
+    "open_width_m": 0.1,
+    "open_tolerance_m": 0.0015,
+    "closed_width_m": 0.0,
+    "force_n": 1.0
+  }
+}

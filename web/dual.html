@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NERO · Dual-arm teleop</title><link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+  <style>
+    .arm-card{padding:15px;margin:14px 0;border:1px solid #355260;border-radius:9px}
+    .arm-card.left{border-left:4px solid #92baff}.arm-card.right{border-left:4px solid #80e4c3}
+    .arm-card h3{margin:0 0 6px;font-size:15px}.arm-card button{width:100%;margin-top:12px}
+    .arm-card p{margin:8px 0}.arm-card pre{font-size:10px;white-space:pre-wrap;color:#b8cbd5}
+    #setup-status{color:#efc59b}#controller-status{font-size:12px;line-height:1.8}
+  </style>
+</head>
+<body>
+<main id="app">
+  <header>
+    <div class="brand"><span class="brand-icon">N</span><div><h1>NERO <span>/ dual-arm teleop</span></h1><p>Independent left and right control</p></div></div>
+    <div class="header-actions"><span class="badge" id="mode-badge">CONNECTING</span><button id="enter-xr" class="primary" disabled>Checking passthrough…</button></div>
+  </header>
+  <div class="workspace">
+    <section class="viewport" aria-label="Two NERO arms with live measured positions">
+      <div id="canvas-host"></div>
+      <div class="scene-label"><span class="eyebrow">LIVE ARM FEEDBACK</span><h2>Two arms · two controllers</h2><p id="mapping-label"></p></div>
+      <div id="loading">Loading NERO models…</div>
+      <div class="view-tools"><button id="recenter">Recenter display</button><button id="hold-both">Hold both</button></div>
+      <div class="scene-footer"><span id="control-status">Connecting…</span><span id="fps">— fps</span></div>
+    </section>
+    <aside>
+      <section><div class="section-title"><h2>Arm controls</h2><span class="micro">REAL HARDWARE</span></div>
+        <p id="setup-status" class="hint"></p>
+        <div class="arm-card left"><h3 id="left-title">Left controller</h3><p id="left-status" class="hint">Connecting…</p><p id="left-motors" class="hint"></p><button id="start-left" disabled>Start left</button><button id="reset-left" disabled>Return left to reset pose</button><pre id="left-joints"></pre></div>
+        <div class="arm-card right"><h3 id="right-title">Right controller</h3><p id="right-status" class="hint">Connecting…</p><p id="right-motors" class="hint"></p><button id="start-right" disabled>Start right</button><button id="reset-right" disabled>Return right to reset pose</button><pre id="right-joints"></pre></div>
+        <button id="stop-both" class="full danger">Stop both · hold position</button>
+        <p class="hint">Y returns the left arm to its saved reset pose; B returns the right arm. The arm holds there with torque enabled. Release the side grip after reset before following again. Stop both interrupts motion and holds position.</p>
+      </section>
+      <section><div class="section-title"><h2>Quest controls</h2><span class="micro">BOTH HANDS</span></div>
+        <div class="key-grid"><span>L Y / R B</span><p>Return that arm to its saved reset pose and hold</p><span>Side grip</span><p>Hold to move that hand’s arm; release to hold</p><span>Index trigger</span><p>Close gripper; release to open. Works while arm is held still.</p><span>L stick click</span><p>Recenter the display</p></div>
+        <p id="controller-status">Enter passthrough to check both controllers.</p>
+        <p class="hint">Release the right side grip, point at the headset menu and click its trigger to select an action. Hovering over the menu does not interrupt movement.</p>
+      </section>
+    </aside>
+  </div>
+  <footer><span>Independent joint limits, feedback checks and controller ownership</span><span id="connection-status">Connecting…</span></footer>
+</main>
+<script type="module" src="dual-app.js"></script>
+</body>
+</html>

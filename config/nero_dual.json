@@ -1,0 +1,35 @@
+{
+  "base_config": "nero_real.json",
+  "control_hz": 60,
+  "ik_hz": 30,
+  "speed_percent": 100,
+  "teleop_motion": {
+    "max_velocity_rad_s": null,
+    "max_acceleration_rad_s2": null,
+    "max_jerk_rad_s3": null
+  },
+  "reset_motion": {
+    "speed_percent": 5,
+    "max_velocity_rad_s": 0.12,
+    "max_acceleration_rad_s2": 0.3,
+    "max_jerk_rad_s3": 1.5
+  },
+  "target_smoothing_ms": 0,
+  "feedback_smoothing_ms": 12,
+  "arms": {
+    "left": {
+      "can_interface": "can1",
+      "usb_adapter_serial": "004F00324648571020363032",
+      "base_xyz_m": [0.0, 0.36, 0.0],
+      "base_yaw_rad": 3.141592653589793,
+      "reset_pose": [-0.13388420692048503, -1.7225177986707636, 0.046635197613288486, 2.1224250901802244, 0.04647811798060899, 0.015847589608108514, 1.553151048057234]
+    },
+    "right": {
+      "can_interface": "can0",
+      "usb_adapter_serial": "002100404648570A20303731",
+      "base_xyz_m": [0.0, -0.36, 0.0],
+      "base_yaw_rad": 3.141592653589793,
+      "reset_pose": [0.0006806784082777885, -1.7224479855006838, -0.054017940349224504, 2.1223378237176247, -0.047420595776685934, -0.05489060497522166, 1.5532383145198336]
+    }
+  }
+}

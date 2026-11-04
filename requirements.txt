@@ -1,0 +1,4 @@
+aiohttp==3.13.1
+casadi==3.7.2
+numpy==1.26.4
+ruckig==0.12.2

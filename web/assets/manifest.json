@@ -1,0 +1,94 @@
+{
+  "agilexRevision": "680fa925cd00db7e2628563d2edc5540963045de",
+  "threeVersion": "0.186.1",
+  "files": {
+    "vendor/three.module.js": {
+      "url": "https://unpkg.com/three@0.186.1/build/three.module.js",
+      "sha256": "9052042d676cb0fdc1ddfefe193053f34b7ac0513a616fdac4535d49987812ea"
+    },
+    "vendor/three.core.js": {
+      "url": "https://unpkg.com/three@0.186.1/build/three.core.js",
+      "sha256": "9edde002b066a9a05676a6127f67735b62baf399bdea529f2f7e31657da769e6"
+    },
+    "vendor/OrbitControls.js": {
+      "url": "https://unpkg.com/three@0.186.1/examples/jsm/controls/OrbitControls.js",
+      "sha256": "3d79d07ecb686b4e5d93232eedab255331c1beef711e13164eaa1f68655a5f2b"
+    },
+    "vendor/TransformControls.js": {
+      "url": "https://unpkg.com/three@0.186.1/examples/jsm/controls/TransformControls.js",
+      "sha256": "151befe25bb0d68626f9a6b033625b7b0cf6848e39ba71623b7bed8e3df565d6"
+    },
+    "vendor/STLLoader.js": {
+      "url": "https://unpkg.com/three@0.186.1/examples/jsm/loaders/STLLoader.js",
+      "sha256": "023ed97f848b633d8bcd53d4db3b996d29d0c644088700691297c552257d480b"
+    },
+    "assets/licenses/three-LICENSE": {
+      "url": "https://unpkg.com/three@0.186.1/LICENSE",
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    "assets/licenses/agx_arm_urdf-LICENSE": {
+      "url": "https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/LICENSE",
+      "sha256": "247944c63de1573653722ba784f96123da267105b7b48577e0c8826a24b809f6"
+    },
+    "assets/nero/nero_description.urdf": {
+      "url": "https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/nero/urdf/nero_description.urdf",
+      "sha256": "40a01570071775a1c76acc4aa047f3db8d0c2e9daa7b1cabd750c62a90975477"
+    },
+    "assets/nero/nero_with_flange_description.xacro": {
+      "url": "https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/nero/urdf/nero_with_flange_description.xacro",
+      "sha256": "9029e40c95ccc29474bc16a487908313259b49df4d257eb07aab4dd020af480e"
+    },
+    "assets/nero/nero_with_gripper_description.xacro": {
+      "url": "https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/nero/urdf/nero_with_gripper_description.xacro",
+      "sha256": "f9593d1abed73b6d9566427cb0a2e70d24d907bfacc8407f9be980a7cf806af4"
+    },
+    "assets/nero/base_link.stl": {
+      "url": "https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/nero/meshes/base_link.stl",
+      "sha256": "540462fb56e52091daa3cd1ad3acc3c19a43f120b2f11bae5a69b32b08c738b6"
+    },
+    "assets/nero/link1.stl": {
+      "url": "https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/nero/meshes/link1.stl",
+      "sha256": "0e38bf33ce41f04d7e70e471768c00fa144ba4016a878b9a6d8303c319736e09"
+    },
+    "assets/nero/link2.stl": {
+      "url": "https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/nero/meshes/link2.stl",
+      "sha256": "fc9eb85db9fbd351c9f6e119f5fed33c6f0dd3bc3b11698a0f96aaeb2d36c721"
+    },
+    "assets/nero/link3.stl": {
+      "url": "https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/nero/meshes/link3.stl",
+      "sha256": "44c70f731ad5067d608ebebc9e59f3c231988f992dfac6cb01ee7a6bb4b053f1"
+    },
+    "assets/nero/link4.stl": {
+      "url": "https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/nero/meshes/link4.stl",
+      "sha256": "47242e9b5d8b06c912261756f24dddb1e7f54ac6e718232a25889115298b966d"
+    },
+    "assets/nero/link5.stl": {
+      "url": "https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/nero/meshes/link5.stl",
+      "sha256": "dc497f5a9bab2d0d314250134d4ec86617abea7205d122db41b765acdb86ae7e"
+    },
+    "assets/nero/link6.stl": {
+      "url": "https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/nero/meshes/link6.stl",
+      "sha256": "66417d30596e33c890f4f141781023bd3ea15709a502e7f59b30f6676f556022"
+    },
+    "assets/nero/link7.stl": {
+      "url": "https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/nero/meshes/link7.stl",
+      "sha256": "70a2f415358f9e46088673c92bfe78ca5b1072dd73b7ea24464ba3ebb4c3e647"
+    },
+    "assets/nero/flange.stl": {
+      "url": "https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/nero/meshes/flange.stl",
+      "sha256": "1ae6d1c5af001582a3328564839e8eb5f2acec02e7e2b19e65fc3c43f8a9c95a"
+    },
+    "assets/nero/gripper_base.stl": {
+      "url": "https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/agx_gripper/meshes/gripper_base.stl",
+      "sha256": "0b839dc0bcb7d94e3422c74f6396b54a0441ba4836448ab5586e7f372d1bdbf3"
+    },
+    "assets/nero/gripper_link1.stl": {
+      "url": "https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/agx_gripper/meshes/gripper_link1.stl",
+      "sha256": "475a7d8db056524d7659fadf5a2c307d62791047b6214d733dfc7846ed1c613d"
+    },
+    "assets/nero/gripper_link2.stl": {
+      "url": "https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/agx_gripper/meshes/gripper_link2.stl",
+      "sha256": "3f88d534a85e28a33ef7d2061adacbd1d25214aa9325f9e464aad0f9e4b74606"
+    }
+  }
+}

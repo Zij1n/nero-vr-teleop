@@ -1,0 +1,607 @@
+{
+  "name": "AgileX NERO",
+  "revision": "680fa925cd00db7e2628563d2edc5540963045de",
+  "links": [
+    {
+      "name": "world",
+      "visuals": []
+    },
+    {
+      "name": "base_link",
+      "visuals": [
+        {
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mesh": "assets/nero/base_link.stl"
+        }
+      ]
+    },
+    {
+      "name": "link1",
+      "visuals": [
+        {
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mesh": "assets/nero/link1.stl"
+        }
+      ]
+    },
+    {
+      "name": "link2",
+      "visuals": [
+        {
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mesh": "assets/nero/link2.stl"
+        }
+      ]
+    },
+    {
+      "name": "link3",
+      "visuals": [
+        {
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mesh": "assets/nero/link3.stl"
+        }
+      ]
+    },
+    {
+      "name": "link4",
+      "visuals": [
+        {
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mesh": "assets/nero/link4.stl"
+        }
+      ]
+    },
+    {
+      "name": "link5",
+      "visuals": [
+        {
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mesh": "assets/nero/link5.stl"
+        }
+      ]
+    },
+    {
+      "name": "link6",
+      "visuals": [
+        {
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mesh": "assets/nero/link6.stl"
+        }
+      ]
+    },
+    {
+      "name": "link7",
+      "visuals": [
+        {
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mesh": "assets/nero/link7.stl"
+        }
+      ]
+    },
+    {
+      "name": "flange_link",
+      "visuals": [
+        {
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mesh": "assets/nero/flange.stl"
+        }
+      ]
+    },
+    {
+      "name": "gripper_base",
+      "visuals": [
+        {
+          "xyz": [
+            0.0,
+            0.0,
+            3e-06
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            3.141592653589793
+          ],
+          "mesh": "assets/nero/gripper_base.stl"
+        }
+      ]
+    },
+    {
+      "name": "gripper_link",
+      "visuals": []
+    },
+    {
+      "name": "gripper_link1",
+      "visuals": [
+        {
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mesh": "assets/nero/gripper_link1.stl"
+        }
+      ]
+    },
+    {
+      "name": "gripper_link2",
+      "visuals": [
+        {
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mesh": "assets/nero/gripper_link2.stl"
+        }
+      ]
+    }
+  ],
+  "joints": [
+    {
+      "name": "world_to_base_link",
+      "type": "fixed",
+      "parent": "world",
+      "child": "base_link",
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "joint1",
+      "type": "revolute",
+      "parent": "base_link",
+      "child": "link1",
+      "xyz": [
+        0.0,
+        0.0,
+        0.138
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limit": {
+        "lower": -2.70526,
+        "upper": 2.70526,
+        "effort": 100.0,
+        "velocity": 5.0
+      }
+    },
+    {
+      "name": "joint2",
+      "type": "revolute",
+      "parent": "link1",
+      "child": "link2",
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy": [
+        1.5707963,
+        3.1415926,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limit": {
+        "lower": -1.74,
+        "upper": 1.74,
+        "effort": 100.0,
+        "velocity": 5.0
+      }
+    },
+    {
+      "name": "joint3",
+      "type": "revolute",
+      "parent": "link2",
+      "child": "link3",
+      "xyz": [
+        0.0,
+        -0.31,
+        0.0
+      ],
+      "rpy": [
+        -1.5707963,
+        0.0,
+        3.1415926926
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limit": {
+        "lower": -2.75,
+        "upper": 2.75,
+        "effort": 100.0,
+        "velocity": 5.0
+      }
+    },
+    {
+      "name": "joint4",
+      "type": "revolute",
+      "parent": "link3",
+      "child": "link4",
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy": [
+        -1.5707963,
+        0.0,
+        3.1415926926
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limit": {
+        "lower": -1.01,
+        "upper": 2.14,
+        "effort": 100.0,
+        "velocity": 5.0
+      }
+    },
+    {
+      "name": "joint5",
+      "type": "revolute",
+      "parent": "link4",
+      "child": "link5",
+      "xyz": [
+        0.0,
+        -0.27001,
+        0.0
+      ],
+      "rpy": [
+        1.5707963,
+        -1.5707963,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limit": {
+        "lower": -2.75,
+        "upper": 2.75,
+        "effort": 100.0,
+        "velocity": 5.0
+      }
+    },
+    {
+      "name": "joint6",
+      "type": "revolute",
+      "parent": "link5",
+      "child": "link6",
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy": [
+        1.5707963,
+        -1.5707963,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limit": {
+        "lower": -0.7330383,
+        "upper": 0.8726646,
+        "effort": 100.0,
+        "velocity": 5.0
+      }
+    },
+    {
+      "name": "joint7",
+      "type": "revolute",
+      "parent": "link6",
+      "child": "link7",
+      "xyz": [
+        0.0,
+        -0.0235,
+        0.0
+      ],
+      "rpy": [
+        1.5707963,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limit": {
+        "lower": -1.5707963,
+        "upper": 1.5707963,
+        "effort": 100.0,
+        "velocity": 5.0
+      }
+    },
+    {
+      "name": "flange_joint",
+      "type": "fixed",
+      "parent": "link7",
+      "child": "flange_link",
+      "xyz": [
+        0.031,
+        0.0,
+        -0.0235
+      ],
+      "rpy": [
+        -1.5708,
+        0.0,
+        -1.5708
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "gripper_base_joint",
+      "type": "fixed",
+      "parent": "flange_link",
+      "child": "gripper_base",
+      "xyz": [
+        0.0,
+        0.0,
+        0.006
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "gripper",
+      "type": "prismatic",
+      "parent": "gripper_base",
+      "child": "gripper_link",
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limit": {
+        "lower": 0.0,
+        "upper": 0.1,
+        "effort": 10.0,
+        "velocity": 3.0
+      }
+    },
+    {
+      "name": "gripper_joint1",
+      "type": "prismatic",
+      "parent": "gripper_base",
+      "child": "gripper_link1",
+      "xyz": [
+        0.0,
+        0.0,
+        0.138
+      ],
+      "rpy": [
+        1.5707963,
+        0.0,
+        3.1415926
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limit": {
+        "lower": 0.0,
+        "upper": 0.05,
+        "effort": 10.0,
+        "velocity": 3.0
+      },
+      "mimic": {
+        "joint": "gripper",
+        "multiplier": 0.5,
+        "offset": 0.0
+      }
+    },
+    {
+      "name": "gripper_joint2",
+      "type": "prismatic",
+      "parent": "gripper_base",
+      "child": "gripper_link2",
+      "xyz": [
+        0.0,
+        0.0,
+        0.138
+      ],
+      "rpy": [
+        1.5707963,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "limit": {
+        "lower": -0.05,
+        "upper": 0.0,
+        "effort": 10.0,
+        "velocity": 3.0
+      },
+      "mimic": {
+        "joint": "gripper",
+        "multiplier": -0.5,
+        "offset": 0.0
+      }
+    }
+  ],
+  "armJoints": [
+    "joint1",
+    "joint2",
+    "joint3",
+    "joint4",
+    "joint5",
+    "joint6",
+    "joint7"
+  ],
+  "home": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "tcp": {
+    "parent": "gripper_base",
+    "xyz": [
+      0,
+      0,
+      0.18
+    ],
+    "rpy": [
+      0,
+      0,
+      0
+    ]
+  },
+  "tcpNote": "Virtual tool center: 180 mm along gripper-base +Z; verify against actual tool before hardware use."
+}

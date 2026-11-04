@@ -1,0 +1,121 @@
+{
+  "method": "Actual two-arm RealMotionService and CasADi/IPOPT solver; fake motors and feedback; in-memory WebSockets; 45 Hz pose input; 1.2 ms simulated SDK send latency. No CAN access. A 1 ms timer allows cross-thread completions in the restricted test environment.",
+  "before": {
+    "configured_ik_hz": 30,
+    "input_hz": 45,
+    "duration_s": 6,
+    "arms": {
+      "left": {
+        "control_metrics": {
+          "command_hz": 60.000783126973694,
+          "target_hz": 44.9969830331429,
+          "ik_result_hz": 23.161947389673248,
+          "command_gap_p95_ms": 17.496997956186533,
+          "command_gap_max_ms": 17.80710299499333,
+          "ik_p95_ms": 1.1028409935534,
+          "command_age_ms": 1.3728211633861065,
+          "tcp_lag_mm": 0.027109821522968494,
+          "orientation_lag_deg": 0.0020488087860128915
+        },
+        "command_gap_p95_ms": 17.423069709911942,
+        "tcp_error_mm": 0.027109821522968494,
+        "states": 120
+      },
+      "right": {
+        "control_metrics": {
+          "command_hz": 60.003536766349676,
+          "target_hz": 44.992769952725375,
+          "ik_result_hz": 23.66669842569294,
+          "command_gap_p95_ms": 17.547964118421078,
+          "command_gap_max_ms": 17.807704163715243,
+          "ik_p95_ms": 1.12558389082551,
+          "command_age_ms": 1.3424728531390429,
+          "tcp_lag_mm": 0.7964530109942449,
+          "orientation_lag_deg": 0.24660818086403577
+        },
+        "command_gap_p95_ms": 17.442149634007365,
+        "tcp_error_mm": 0.7964530109942449,
+        "states": 120
+      }
+    }
+  },
+  "after": {
+    "configured_ik_hz": 30,
+    "input_hz": 45,
+    "duration_s": 6,
+    "arms": {
+      "left": {
+        "control_metrics": {
+          "command_hz": 60.00696095956603,
+          "target_hz": 44.996859653673155,
+          "ik_result_hz": 30.12280141293842,
+          "command_gap_p95_ms": 17.469306010752916,
+          "command_gap_max_ms": 17.656048061326146,
+          "ik_p95_ms": 1.1164960451424122,
+          "command_age_ms": 1.2619011104106903,
+          "tcp_lag_mm": 1.520805976821514,
+          "orientation_lag_deg": 0.4694480582170049
+        },
+        "command_gap_p95_ms": 17.409023409709334,
+        "tcp_error_mm": 1.520805976821514,
+        "states": 120
+      },
+      "right": {
+        "control_metrics": {
+          "command_hz": 60.00462604631159,
+          "target_hz": 44.99183692679512,
+          "ik_result_hz": 30.120269605457676,
+          "command_gap_p95_ms": 17.488119890913367,
+          "command_gap_max_ms": 18.167282920330763,
+          "ik_p95_ms": 1.1792350560426712,
+          "command_age_ms": 1.2603290379047394,
+          "tcp_lag_mm": 0.8003215903011535,
+          "orientation_lag_deg": 0.24766572330554054
+        },
+        "command_gap_p95_ms": 17.431027546990663,
+        "tcp_error_mm": 0.8003215903011535,
+        "states": 120
+      }
+    }
+  },
+  "after_with_minimum_20ms_solve_time": {
+    "configured_ik_hz": 30,
+    "input_hz": 45,
+    "duration_s": 6,
+    "minimum_solve_ms": 20.0,
+    "arms": {
+      "left": {
+        "control_metrics": {
+          "command_hz": 60.00116118888421,
+          "target_hz": 44.99411393502186,
+          "ik_result_hz": 29.998623816890742,
+          "command_gap_p95_ms": 17.381489975377917,
+          "command_gap_max_ms": 17.769041005522013,
+          "ik_p95_ms": 20.427667070180178,
+          "command_age_ms": 1.4591740909963846,
+          "tcp_lag_mm": 0.7682630235094773,
+          "orientation_lag_deg": 0.23792324508746135
+        },
+        "command_gap_p95_ms": 17.294187447987497,
+        "tcp_error_mm": 0.7682630235094773,
+        "states": 121
+      },
+      "right": {
+        "control_metrics": {
+          "command_hz": 59.99293515360914,
+          "target_hz": 44.993681515738956,
+          "ik_result_hz": 29.997443235418558,
+          "command_gap_p95_ms": 17.49552390538156,
+          "command_gap_max_ms": 17.957866890355945,
+          "ik_p95_ms": 20.17041202634573,
+          "command_age_ms": 1.3205218128859997,
+          "tcp_lag_mm": 2.2883404530635794,
+          "orientation_lag_deg": 0.7064737599379668
+        },
+        "command_gap_p95_ms": 17.502166517078876,
+        "tcp_error_mm": 2.2883404530635794,
+        "states": 120
+      }
+    }
+  }
+}
