@@ -33,6 +33,70 @@ each desired arm. Start holds its measured pose; it never returns to a preset.
 - Start/Stop remain separate controls. Stop interrupts an in-progress reset.
 - Left stick click recenters the display without changing the physical target.
 
+## Record and export demonstrations
+
+Recording is available on the dual-arm page and in its Quest menu. Start the
+station with `./scripts/start_nero_vr.sh`, enter the task on the desktop page,
+then select **Start recording**. In the headset, release the right side grip,
+point at the menu, and select **Start recording** or **Save episode** with the
+index trigger. **Discard episode** deletes the current take. Y/B retain their
+existing arm-reset functions. Recording does not change any motion settings.
+
+The recorder samples measured joints and last successfully sent joint/gripper
+commands at 30 Hz in a separate thread. Each state/action vector has 16 values:
+left seven joints, left gripper, right seven joints, right gripper. Joint values
+are radians; gripper closure is 0=open and 1=closed. When no command has been
+sent, the measured pose is used as the hold action. Actual timestamps, feedback
+ages, camera frame numbers, and armed status are retained in `frames.jsonl`.
+
+Episodes are saved under `recordings/YYYYmmdd-HHMMSS-ID/`. Normal server shutdown
+saves the current take; **Save episode** should still be used before stopping.
+Missing/stale feedback or cameras ends capture and marks the take incomplete,
+without affecting arm control. Incomplete takes are retained for diagnosis and
+refused by the exporter. Missed capture deadlines are counted and shown in the
+page; the exporter refuses these takes unless `--allow-timing-gaps` is supplied.
+The 30 Hz schedule is not a hard real-time guarantee or hardware camera trigger;
+camera frames are sampled asynchronously and source timestamps are preserved.
+
+`config/recording.json` maps `top`, `left_wrist`, and `right_wrist` to camera
+serials. On this workstation the three D405s share USB 2 bandwidth. The tested
+profile uses **480×270 color at 30 fps**, fixed 24 ms exposure and gain 64, with
+depth off. All three color+depth streams at 640×480 stalled on this USB topology.
+Use separate USB 3 connections before increasing capture resolution.
+
+The recording environment and offline export environment are separate because
+the hardware stack uses Python 3.10 and LeRobot requires a newer Python:
+
+```bash
+uv pip install --python .venv/bin/python -r requirements-recording.txt
+uv venv --python 3.13 .venv-export
+uv pip install --python .venv-export/bin/python -r requirements-export.txt \
+  --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match
+
+# Export one or more saved takes; output directory must not already exist.
+.venv-export/bin/python scripts/export_lerobot.py \
+  recordings/EPISODE_DIRECTORY \
+  --root datasets/my_demo --repo-id local/nero-teleop
+
+# Add a different saved take to an existing local dataset (duplicates are refused).
+.venv-export/bin/python scripts/export_lerobot.py \
+  recordings/NEW_EPISODE_DIRECTORY \
+  --root datasets/my_demo --repo-id local/nero-teleop --append
+```
+
+The output is a local **LeRobot v3** dataset with Parquet state/actions and H.264
+videos at 30 fps. Capture metadata is copied into `capture_metadata/`. No upload
+is performed. Run export after collection so video encoding does not compete
+with teleoperation. The HTTP endpoints are `GET /recording` and `POST /recording`
+with `{"action":"start","task":"pick and place"}`, `{"action":"save"}`, or
+`{"action":"discard"}`.
+
+Recording tests (fake hardware and real video encoding):
+
+```bash
+PYTHONPATH=.:tests .venv/bin/python -m unittest test_recording -v
+```
+
 ## Direct following policy
 
 The real-arm service sends valid IK joint solutions directly to the SDK. It

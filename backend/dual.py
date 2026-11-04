@@ -175,5 +175,7 @@ def create_dual_app(config_path=None, allow_motion=False, middleware=None):
     app.router.add_get('/ws/{side}', websocket)
     app.router.add_get('/guide', guide)
     app.router.add_get('/', index)
+    from .recording import attach_recording
+    attach_recording(app, bridges)
     app.router.add_static('/', ROOT/'web', show_index=False, follow_symlinks=False)
     return app

@@ -11,3 +11,6 @@ logs/
 *.orig
 *.rej
 baseline-sha256.json
+.venv-export/
+recordings/
+datasets/

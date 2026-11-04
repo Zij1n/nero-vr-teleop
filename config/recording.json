@@ -1,0 +1,33 @@
+{
+  "fps": 30,
+  "root": "recordings",
+  "cameras": [
+    {
+      "name": "right_wrist",
+      "serial": "262422273131",
+      "width": 480,
+      "height": 270,
+      "depth": false,
+      "exposure_us": 24000,
+      "gain": 64
+    },
+    {
+      "name": "top",
+      "serial": "262622274289",
+      "width": 480,
+      "height": 270,
+      "depth": false,
+      "exposure_us": 24000,
+      "gain": 64
+    },
+    {
+      "name": "left_wrist",
+      "serial": "260422271745",
+      "width": 480,
+      "height": 270,
+      "depth": false,
+      "exposure_us": 24000,
+      "gain": 64
+    }
+  ]
+}

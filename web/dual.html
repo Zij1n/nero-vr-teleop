@@ -35,6 +35,13 @@
         <button id="stop-both" class="full danger">Stop both · hold position</button>
         <p class="hint">Y returns the left arm to its saved reset pose; B returns the right arm. The arm holds there with torque enabled. Release the side grip after reset before following again. Stop both interrupts motion and holds position.</p>
       </section>
+      <section><div class="section-title"><h2>Record demonstration</h2><span class="micro">30 FPS</span></div>
+        <label for="record-task">Task</label><input id="record-task" value="pick and place" maxlength="1000" style="width:100%;box-sizing:border-box;margin:10px 0">
+        <button id="record-start">Start recording</button>
+        <button id="record-save" disabled>Save episode</button>
+        <button id="record-discard" disabled>Discard episode</button>
+        <p id="record-status" class="hint">Recorder ready. Saved locally.</p>
+      </section>
       <section><div class="section-title"><h2>Quest controls</h2><span class="micro">BOTH HANDS</span></div>
         <div class="key-grid"><span>L Y / R B</span><p>Return that arm to its saved reset pose and hold</p><span>Side grip</span><p>Hold to move that hand’s arm; release to hold</p><span>Index trigger</span><p>Close gripper; release to open. Works while arm is held still.</p><span>L stick click</span><p>Recenter the display</p></div>
         <p id="controller-status">Enter passthrough to check both controllers.</p>

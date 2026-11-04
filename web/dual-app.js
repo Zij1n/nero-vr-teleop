@@ -28,9 +28,40 @@ let previousRecenter = false, geometryVerified = false;
 let feedbackSmoothingMs=25;
 const controllers = {};
 
-const hudCanvas = document.createElement('canvas'); hudCanvas.width = 1100; hudCanvas.height = 620;
+let recording = {state:'idle',frames:0}, recordingBusy = false;
+function recordingActive() { return ['starting','recording'].includes(recording.state); }
+function showRecording() {
+  $('record-start').disabled=recordingBusy||recordingActive();
+  $('record-save').disabled=recordingBusy||!recordingActive();
+  $('record-discard').disabled=recordingBusy||!recordingActive();
+  $('record-status').textContent=`${recording.state} · ${recording.frames||0} frames · ${recording.missed_deadlines||0} missed ticks`+
+    (recording.error?` · ${recording.error}`:'')+(recording.path?` · ${recording.path}`:'');
+}
+async function recordingAction(action) {
+  if (recordingBusy) return;
+  recordingBusy=true;showRecording();
+  try {
+    const response=await fetch('/recording',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action,task:$('record-task').value})});
+    const result=await response.json();
+    if (!response.ok) throw new Error(result.error||'Recording request failed');
+    recording=result;
+  } catch(error) {recording={...recording,error:error.message};}
+  finally {recordingBusy=false;showRecording();}
+}
+async function pollRecording() {
+  try {const response=await fetch('/recording');if(response.ok&&!recordingBusy){recording=await response.json();showRecording();}}
+  catch(error) { /* Keep the last status while disconnected. */ }
+}
+$('record-start').onclick=()=>recordingAction('start');
+$('record-save').onclick=()=>recordingAction('save');
+$('record-discard').onclick=()=>recordingAction('discard');
+setInterval(pollRecording,1000);pollRecording();
+
+
+const hudCanvas = document.createElement('canvas'); hudCanvas.width = 1100; hudCanvas.height = 750;
 const hudTexture = new THREE.CanvasTexture(hudCanvas); hudTexture.colorSpace = THREE.SRGBColorSpace;
-const hud = new THREE.Mesh(new THREE.PlaneGeometry(.82,.462),
+const hud = new THREE.Mesh(new THREE.PlaneGeometry(.82,.56),
   new THREE.MeshBasicMaterial({map:hudTexture, transparent:true, side:THREE.DoubleSide, depthTest:false}));
 hud.renderOrder = 10; hud.visible = false; scene.add(hud);
 const ray = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({color:0x96f5de,depthTest:false}));
@@ -110,6 +141,7 @@ function toggleArm(side) {
 
 function recenter() { reanchorDisplay('Display recentered; release grips'); }
 
+
 function menuButtons() {
   return [
     ...sides.map((side,i)=>({id:side,label:owned(side)?`Stop ${side}`:`Start ${side}`,
@@ -119,6 +151,8 @@ function menuButtons() {
     {id:'hold',label:'Hold both',x:35,y:460,w:495,h:55},
     {id:'stop',label:'Stop both · hold position',x:570,y:460,w:495,h:55},
     {id:'recenter',label:'Recenter display',x:35,y:525,w:1030,h:55},
+    {id:'record',label:recordingActive()?'Save episode':'Start recording',x:35,y:590,w:495,h:55,disabled:recordingBusy},
+    {id:'discard',label:'Discard episode',x:570,y:590,w:495,h:55,disabled:recordingBusy||!recordingActive()},
   ];
 }
 function menuAction(id) {
@@ -127,6 +161,8 @@ function menuAction(id) {
   if (id==='hold') holdAll('Both arms holding; release grips',true);
   if (id==='stop') stopAll();
   if (id==='recenter') recenter();
+  if (id==='record') recordingAction(recordingActive()?'save':'start');
+  if (id==='discard') recordingAction('discard');
 }
 function processMenu(frame, source, ref, allowAction=true) {
   hovered=null; ray.visible=false;
@@ -253,7 +289,7 @@ function updateUI() {
   $('controller-status').textContent=sides.map(s=>`${s}: ${controllers[s]?.tracked?'tracked':controllers[s]?.connected?'tracking unavailable':'not tracked'}`).join(' · ');
   $('control-status').textContent=sides.map(s=>`${s}: ${arms[s]?.state?.returning_to_reset?'resetting':arms[s]?.state?.opening_gripper?'opening gripper':owned(s)?arms[s].clutch.engaged?'following':'holding':'disarmed'}`).join(' · ');
   if (!session) return;
-  const c=hudCanvas.getContext('2d'); c.clearRect(0,0,1100,620); c.fillStyle='#0b2029ee'; c.fillRect(0,0,1100,620);
+  const c=hudCanvas.getContext('2d'); c.clearRect(0,0,1100,750); c.fillStyle='#0b2029ee'; c.fillRect(0,0,1100,750);
   c.fillStyle='#c8f6eb';c.font='bold 34px sans-serif';c.fillText('NERO  /  TWO ARMS',35,50);
   sides.forEach((side,i)=>{
     const a=arms[side],h=a?.client.hardware;
@@ -271,6 +307,8 @@ function updateUI() {
     c.fillStyle=b.disabled?'#233942':hovered===b.id?'#357365':'#254e55';c.fillRect(b.x,b.y,b.w,b.h);
     c.fillStyle=b.disabled?'#7f929b':'#ffffff';c.font='bold 25px sans-serif';c.fillText(b.label,b.x+16,b.y+40,b.w-30);
   }
+  c.fillStyle=recording.error?'#ffb4a6':'#c8f6eb';c.font='23px sans-serif';
+  c.fillText(`Recording: ${recording.state} · ${recording.frames||0} frames${recording.error?' · '+recording.error:''}`,35,700,1030);
   hudTexture.needsUpdate=true;
 }
 
